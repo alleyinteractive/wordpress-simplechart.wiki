@@ -1,0 +1,1 @@
+# WordPress-Simplechart wiki
