@@ -63,3 +63,17 @@ Some notes about custom templates:
 1. The same template is rendered in regular pages and inside `<amp-iframe>` on AMP pages.
 1. The `style` attribute of `.simplechart-chart` prevents the page from jumping around when the chart first loads.
   1. `simplechart_inline_style_height( $chart_id )` returns a string like `height:400px`
+
+### When your dev site requires HTTP authentication
+
+This can prevent the embed widget from fetching data to render charts. Here you go:
+
+```
+add_filter( 'simplechart_api_http_headers', function( $headers ) {
+	// Add basic HTTP auth to dev site
+	if ( preg_match( '/mycoolsite\.dev$/', home_url() ) ) {
+		$headers['Authorization'] = 'Basic ' . base64_encode( 'username:password' );
+	}
+	return $headers;
+} );
+```
