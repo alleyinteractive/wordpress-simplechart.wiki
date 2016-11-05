@@ -71,7 +71,7 @@ This can prevent the embed widget from fetching data to render charts. Here you 
 ```
 add_filter( 'simplechart_api_http_headers', function( $headers ) {
 	// Add basic HTTP auth to dev site
-	if ( preg_match( '/mycoolsite\.dev$/', home_url() ) ) {
+	if ( 'http://mycoolsite.dev' === home_url() ) {
 		$headers['Authorization'] = 'Basic ' . base64_encode( 'username:password' );
 	}
 	return $headers;
