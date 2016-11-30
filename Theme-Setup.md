@@ -8,7 +8,7 @@ This is also where you can add a custom color palette using the `color` key. Pas
 
 ```
 add_filter( 'simplechart_chart_options_override', function( $opts ) {
-	return array(
+	return array_merge( $opts, array(
 		'height' => 400,
 		'color' => array(
 			'#83D2E2', // custom
@@ -24,7 +24,7 @@ add_filter( 'simplechart_chart_options_override', function( $opts ) {
 			'#b77703', // custom
 			'#101010', // $black
 		),
-	);
+	) );
 } );
 ```
 
